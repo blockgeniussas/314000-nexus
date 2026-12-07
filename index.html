@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#06060d" />
+    <meta name="description" content="314000 Nexus - Match, merge and conquer. A Match-3 puzzle strategy game powered by Pi." />
+    <title>314000 Nexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+    <script>
+      // تهيئة Pi SDK الرسمي (وضع Sandbox للتطوير/الاختبار داخل Pi App Studio)
+      if (window.Pi) {
+        window.Pi.init({ version: "2.0", sandbox: true });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

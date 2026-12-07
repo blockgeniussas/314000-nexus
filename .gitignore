@@ -1,0 +1,16 @@
+# التبعيات
+node_modules/
+
+# مخرجات البناء (تُبنى تلقائياً في CI)
+dist/
+
+# السجلات
+*.log
+
+# أدوات نشر محلية (ليست جزءاً من المشروع)
+314000-nexus-deploy.zip
+make-deploy-zip.ps1
+
+# نظام التشغيل
+.DS_Store
+Thumbs.db
