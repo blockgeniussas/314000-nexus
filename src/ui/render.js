@@ -165,7 +165,7 @@ function header(ctx) {
 
   <div class="flex flex-wrap items-center gap-2 text-[11px]">
     <span class="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-emerald-300">
-      ${u && u.mock ? '🟡 ' + t('user.mock') : '✅ ' + t('user.verified')}
+      ${u ? (u.mock ? '🟡 ' + t('user.mock') : '✅ ' + t('user.verified')) : '⏳'}
     </span>
     <span class="rounded-full border border-slate-700 bg-slate-800/50 px-2 py-0.5 text-slate-300">
       ${t('user.uid')}: ${escapeHtml(u ? u.uid : '')}

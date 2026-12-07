@@ -34,8 +34,19 @@ export const PiBridge = {
   async init() {
     if (this.isPiBrowser) {
       try {
-        // ربط الدالة بسياق الكائن حتى تحافظ على this عند استدعائها من Pi SDK
-        this.user = await window.Pi.authenticate(SCOPES, this.onIncompletePaymentFound.bind(this));
+        // تهيئة SDK الرسمي (بديل عن التهيئة في index.html لضمان الجاهزية)
+        if (typeof window.Pi.init === 'function') {
+          window.Pi.init({ version: '2.0', sandbox: true });
+        }
+        // مهلة أمان حتى لا يعلّق التطبيق خارج متصفح Pi (مهلة SDK الأصلية 60 ثانية)
+        const auth = window.Pi.authenticate(SCOPES, this.onIncompletePaymentFound.bind(this));
+        auth.catch(() => {}); // منع تحذير unhandled rejection بعد المهلة
+        this.user = await Promise.race([
+          auth,
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('pi-auth-timeout')), 10000)
+          ),
+        ]);
         return this.user;
       } catch (err) {
         console.error('[PiBridge] authentication failed, falling back to mock', err);

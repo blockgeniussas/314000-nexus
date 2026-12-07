@@ -126,13 +126,20 @@ const handlers = {
 };
 
 async function bootstrap() {
-  user = await PiBridge.init();
+  // عرض اللعبة فوراً دون انتظار توثيق Pi
+  // (كان التوثيق يعلّق الصفحة 60 ثانية خارج متصفح Pi بسبب مهلة Pi SDK)
   const loaded = game.loadGame();
   state = loaded.state;
   pendingDaily = loaded.pendingDaily;
 
   initUI(root, handlers);
   fullRender();
+
+  // توثيق Pi في الخلفية ثم تحديث الواجهة عند اكتماله
+  PiBridge.init().then((u) => {
+    user = u;
+    fullRender();
+  });
 
   // تفعيل الصوت عند أول تفاعل من المستخدم (نقرة/لمسة/مفتاح)
   // نضيف touchstart/touchend/click لضمان فتح الصوت على متصفحات الجوال وPi Browser
