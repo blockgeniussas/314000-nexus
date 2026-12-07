@@ -23,17 +23,18 @@ vercel --prod
 1. https://pages.cloudflare.com → Create a project → Direct Upload
 2. ارفع محتوى مجلد `dist` → رابط دائم `https://اسمك.pages.dev`.
 
-## الخيار 4 — GitHub Pages (مجاني)
-```bash
-git init
-git add -A
-git commit -m "deploy"
-git branch -M main
-git remote add origin https://github.com/اسمك/اسم-المستودع.git
-git push -u origin main
-```
-ثم من Settings → Pages → Source: `main` branch + `/docs` أو استخدم GitHub Actions.
-الرابط: `https://اسمك.github.io/اسم-المستودع/`
+## الخيار 4 — GitHub Pages (مجاني) ✅ مُهيّأ بالفعل
+النشر تلقائي عبر GitHub Actions (ملف `.github/workflows/deploy.yml` موجود ويبني وينشر عند كل push).
+
+1. أنشئ مستودعاً فارغاً على https://github.com/new (اجعله **Public**).
+2. اربطه وادفع (المستودع المحلي جاهز):
+   ```bash
+   git remote add origin https://github.com/USERNAME/REPO.git
+   git push -u origin main
+   ```
+3. من المستودع: **Settings → Pages → Source → GitHub Actions**.
+4. سيعمل الـ Workflow تلقائياً وينشر خلال دقائق.
+   الرابط الدائم: `https://USERNAME.github.io/REPO/`
 
 ## ملاحظات مهمة قبل الربط داخل Pi App Studio على `314000.pi`
 - `Pi.init({ version: "2.0", sandbox: true })` مناسب للاختبار داخل Pi App Studio.
