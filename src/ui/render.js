@@ -7,7 +7,7 @@ import {
   GOAL_VALUE,
   MICRO_UNITS_PER_VALUE,
   STORE_ITEMS,
-  piToMicroUnits,
+  piToValue,
 } from '../config/economy.js';
 import { t, getLang, LANGS } from '../i18n/translations.js';
 import {
@@ -31,10 +31,11 @@ function formatMicroUnits(v) {
   const mu = v * MICRO_UNITS_PER_VALUE;
   if (mu >= 1000) return Math.floor(mu).toLocaleString('en-US');
   if (mu >= 100) return mu.toFixed(1);
-  return mu.toFixed(4);
+  return mu.toFixed(3);
 }
 
 function formatPi(pi) {
+  // Force LTR formatting for numbers even in RTL languages
   return pi.toLocaleString('en-US', { maximumFractionDigits: 7 });
 }
 
@@ -115,11 +116,11 @@ function gridSection(state) {
   <section class="card p-3">
     <div class="mb-2 flex items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-        <span class="rounded-full bg-slate-800 px-2 py-0.5 text-slate-300">${t('game.moves')} <b class="text-gold-400">${state.movesLeft}</b></span>
-        <span class="rounded-full bg-slate-800 px-2 py-0.5 text-slate-300">${t('game.round')} <b class="text-neon-400">${state.round}</b></span>
-        <span class="rounded-full bg-slate-800 px-2 py-0.5 text-slate-300">${t('game.combo')} <b class="text-neon-300">×${state.lastCombo}</b></span>
+        <span class="rounded-full bg-slate-800 px-2 py-0.5 text-slate-300">${t('game.moves')} <b class="text-gold-400" dir="ltr">${state.movesLeft}</b></span>
+        <span class="rounded-full bg-slate-800 px-2 py-0.5 text-slate-300">${t('game.round')} <b class="text-neon-400" dir="ltr">${state.round}</b></span>
+        <span class="rounded-full bg-slate-800 px-2 py-0.5 text-slate-300">${t('game.combo')} <b class="text-neon-300" dir="ltr">×${state.lastCombo}</b></span>
       </div>
-      <span class="rounded-full bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">${t('game.score')} <b class="text-gold-400">${formatValue(state.roundScore)}</b></span>
+      <span class="rounded-full bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">${t('game.score')} <b class="text-gold-400" dir="ltr">${formatValue(state.roundScore)}</b></span>
     </div>
 
     <div id="grid-wrap" class="relative">
@@ -138,7 +139,7 @@ function roundOverOverlay(state) {
   <div class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 rounded-xl bg-night-900/90 backdrop-blur-sm">
     <div class="text-4xl">🏁</div>
     <p class="text-sm font-bold text-slate-200">${t('game.roundOver')}</p>
-    <p class="glow-gold text-lg font-black text-gold-400">+${formatValue(state.roundScore)}</p>
+    <p class="glow-gold text-lg font-black text-gold-400" dir="ltr">+${formatValue(state.roundScore)}</p>
     <button data-action="newRound" class="btn-gold">${t('game.newRound')}</button>
   </div>`;
 }
@@ -167,10 +168,10 @@ function header(ctx) {
     <span class="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-emerald-300">
       ${u ? (u.mock ? '🟡 ' + t('user.mock') : '✅ ' + t('user.verified')) : '⏳'}
     </span>
-    <span class="rounded-full border border-slate-700 bg-slate-800/50 px-2 py-0.5 text-slate-300">
+    <span class="rounded-full border border-slate-700 bg-slate-800/50 px-2 py-0.5 text-slate-300" dir="ltr">
       ${t('user.uid')}: ${escapeHtml(u ? u.uid : '')}
     </span>
-    ${u ? `<span class="rounded-full border border-neon-500/40 bg-neon-500/10 px-2 py-0.5 text-neon-400">@${escapeHtml(u.username)}</span>` : ''}
+    ${u ? `<span class="rounded-full border border-neon-500/40 bg-neon-500/10 px-2 py-0.5 text-neon-400" dir="ltr">@${escapeHtml(u.username)}</span>` : ''}
   </div>`;
 }
 
@@ -182,13 +183,13 @@ function statsCard(ctx) {
   <section class="card">
     <div class="text-center">
       <p class="text-[11px] uppercase tracking-widest text-slate-400">${t('stats.value')}</p>
-      <p class="glow-gold text-4xl font-black text-gold-400">${formatValue(value)}</p>
-      <p class="text-[11px] text-slate-500">${formatMicroUnits(value)} µ</p>
+      <p class="glow-gold text-4xl font-black text-gold-400" dir="ltr">${formatValue(value)}</p>
+      <p class="text-[11px] text-slate-500" dir="ltr">${formatMicroUnits(value)} µ</p>
     </div>
     <div class="mt-4">
       <div class="flex justify-between text-[11px] text-slate-400">
         <span>${t('stats.goal')}</span>
-        <span>${formatValue(value)} / ${formatValue(GOAL_VALUE)}</span>
+        <span dir="ltr">${formatValue(value)} / ${formatValue(GOAL_VALUE)}</span>
       </div>
       <div class="mt-1 h-2 overflow-hidden rounded-full bg-slate-800">
         <div class="h-full rounded-full bg-gradient-to-r from-gold-500 to-gold-300 transition-all" style="width:${goalPct}%"></div>
@@ -202,23 +203,23 @@ function boostIndicator(state) {
   const active = isScoreBoostActive(state);
   const rem = active ? state.boosts.scoreBoostUntil - Date.now() : 0;
   return `
-  <div id="boost" class="${active ? '' : 'hidden'} flex items-center justify-between rounded-xl border border-gold-500/40 bg-gold-500/10 px-3 py-2 text-sm">
+  <div id="boost" class="${active ? '' : 'hidden'} flex items-center justify-between rounded-xl border border-gold-500/40 bg-gold-500/10 px-3 py-2 text-sm" dir="ltr">
     <span class="font-semibold text-gold-300">⚡ ${t('boost.active')}</span>
     <span id="boost-countdown" class="text-[11px] text-slate-400">${t('boost.endsIn')} ${formatDuration(rem)}</span>
   </div>`;
 }
 
 function storeCard(item) {
-  const micro = piToMicroUnits(item.piPrice);
+  const value = piToValue(item.piPrice);
   return `
   <div class="card">
     <div class="flex items-start justify-between gap-2">
       <div>
         <h3 class="text-sm font-bold">${t(`store.${item.id}.name`)}</h3>
         <p class="text-xs text-slate-400">${t(`store.${item.id}.desc`)}</p>
-        <p class="mt-1 text-[11px] text-gold-400">
+        <p class="mt-1 text-[11px] text-gold-400" dir="ltr">
           ${formatPi(item.piPrice)} Pi
-          <span class="text-slate-500">≈ ${formatMicroUnits(micro)} µ</span>
+          <span class="text-slate-500">≈ ${formatValue(value)}</span>
         </p>
       </div>
       <button data-action="buyStore" data-id="${item.id}" class="btn-gold shrink-0">${t('store.buy')}</button>
@@ -249,11 +250,11 @@ function dailySection(state) {
     <div class="mt-3 grid grid-cols-3 gap-2 text-center text-[11px]">
       <div class="rounded-lg bg-slate-800/60 p-2">
         <p class="text-slate-400">${t('daily.reward')}</p>
-        <p class="mt-1 text-sm font-bold text-gold-400">+${formatValue(daily)}</p>
+        <p class="mt-1 text-sm font-bold text-gold-400" dir="ltr">+${formatValue(daily)}</p>
       </div>
       <div class="rounded-lg bg-slate-800/60 p-2">
         <p class="text-slate-400">${t('welcome.streak')}</p>
-        <p class="mt-1 text-sm font-bold text-neon-400">×${streakMult.toFixed(2)}</p>
+        <p class="mt-1 text-sm font-bold text-neon-400" dir="ltr">×${streakMult.toFixed(2)}</p>
       </div>
       <div class="rounded-lg bg-slate-800/60 p-2">
         <p class="text-slate-400">${t('daily.shield')}</p>
@@ -272,7 +273,7 @@ function leaderboardRow(row) {
       <span class="rank-badge">${row.rank}</span>
       <span class="text-sm">${escapeHtml(name)}</span>
     </div>
-    <span class="text-sm font-semibold text-gold-400">${formatValue(row.value)}</span>
+    <span class="text-sm font-semibold text-gold-400" dir="ltr">${formatValue(row.value)}</span>
   </div>`;
 }
 
@@ -291,8 +292,8 @@ function leaderboardSection(state, user) {
 function footer() {
   return `
   <footer class="pt-2 text-center text-[11px] text-slate-600">
-    <p>${t('footer.note')}</p>
-    <p class="mt-1">© 2026 314000.pi</p>
+    <p dir="ltr">${t('footer.note')}</p>
+    <p class="mt-1" dir="ltr">© 2026 314000.pi</p>
   </footer>`;
 }
 
@@ -303,7 +304,7 @@ function welcomeModal(welcome) {
     <div class="card w-full max-w-sm p-6 text-center">
       <div class="mb-3 text-4xl">🏙️</div>
       <h2 class="mb-2 text-xl font-extrabold">${t('welcome.back')}</h2>
-      <p class="text-sm text-slate-300">${t('welcome.daily')}: <b class="text-neon-400">+${formatValue(welcome.daily)}</b></p>
+      <p class="text-sm text-slate-300">${t('welcome.daily')}: <b class="text-neon-400" dir="ltr">+${formatValue(welcome.daily)}</b></p>
       <button data-action="collect" class="btn-gold pulse-ring mt-4 w-full">${t('welcome.collect')}</button>
     </div>
   </div>`;
