@@ -105,13 +105,18 @@ const handlers = {
 
   async buyStore(id) {
     if (!state) return;
-    const res = await game.purchaseStoreItem(state, id);
-    if (res.ok) {
-      sfx.playPowerUp();
-      showToast('✓ ' + t('toast.purchased'));
-      fullRender();
-    } else {
-      showToast(t('toast.error'));
+    try {
+      const res = await game.purchaseStoreItem(state, id);
+      if (res.ok) {
+        sfx.playPowerUp();
+        showToast('✓ ' + t('toast.purchased'));
+        fullRender();
+      } else {
+        showToast(t('toast.error') + (res.reason ? ': ' + res.reason : ''));
+      }
+    } catch (err) {
+      console.error('[buyStore] error:', err);
+      showToast('Error: ' + (err.message || err));
     }
   },
 
